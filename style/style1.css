@@ -1,0 +1,1281 @@
+
+/* =========================================================
+   07 · CONTACT
+   FLOATING 3D BUSINESS CARD
+========================================================= */
+
+
+/* =========================================================
+   CONTACT SECTION
+========================================================= */
+
+.contact-card-section {
+    position: relative;
+
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    padding:
+        clamp(28px, 5vw, 70px)
+        clamp(18px, 5vw, 70px);
+
+    border-bottom: 1px solid var(--line);
+
+    overflow: clip;
+
+    box-sizing: border-box;
+
+    isolation: isolate;
+}
+
+
+/* =========================================================
+   CONTACT LABEL
+========================================================= */
+
+.contact-label {
+    position: absolute;
+
+    top: clamp(24px, 4vw, 58px);
+    left: clamp(18px, 5vw, 70px);
+
+    z-index: 20;
+
+    color: var(--light);
+
+    font:
+        400 clamp(8px, .7vw, 10px) / 1.4
+        var(--mono);
+
+    letter-spacing: .14em;
+    text-transform: uppercase;
+
+    white-space: nowrap;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   SCROLL AREA
+========================================================= */
+
+.card-section {
+    position: relative;
+
+    width: 100%;
+    height: 200vh;
+
+    overflow: visible;
+}
+
+
+/* =========================================================
+   3D SCENE
+========================================================= */
+
+.scene {
+    position: sticky;
+
+    top: 0;
+
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    overflow: visible;
+
+    perspective: 1800px;
+    perspective-origin: 50% 48%;
+
+    transform-style: preserve-3d;
+
+    isolation: isolate;
+}
+
+
+/* =========================================================
+   AMBIENT LIGHT
+========================================================= */
+
+.ambient-light {
+    position: absolute;
+
+    width: min(70vw, 1100px);
+    height: min(60vh, 700px);
+
+    top: 5%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    background:
+        radial-gradient(
+            ellipse,
+            rgba(255,255,255,.04),
+            transparent 65%
+        );
+
+    filter:
+        blur(
+            clamp(
+                20px,
+                2.5vw,
+                35px
+            )
+        );
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+
+/* =========================================================
+   CARD SHADOW
+========================================================= */
+
+.card-shadow {
+    position: absolute;
+
+    width:
+        min(
+            540px,
+            42vw,
+            calc(70vh * 1.75)
+        );
+
+    height: clamp(
+        20px,
+        2.2vw,
+        38px
+    );
+
+    top: 69%;
+    left: 50%;
+
+    transform:
+        translateX(-50%)
+        rotateX(70deg);
+
+    background:
+        rgba(0,0,0,.85);
+
+    border-radius: 50%;
+
+    filter:
+        blur(
+            clamp(
+                16px,
+                2vw,
+                27px
+            )
+        );
+
+    opacity: .75;
+
+    pointer-events: none;
+
+    z-index: 2;
+
+    transform-origin: center center;
+
+    will-change:
+        transform,
+        opacity;
+}
+
+
+/* =========================================================
+   CARD STAGE
+========================================================= */
+
+/*
+   IMPORTANT ARCHITECTURE
+
+   The stage controls:
+
+   - card size
+   - card position
+   - card aspect ratio
+
+   The card itself does NOT use a positioning transform.
+
+   This allows JavaScript to own the card transform
+   exclusively for rotateY().
+*/
+
+.card-stage {
+    position: absolute;
+
+    width:
+        min(
+            550px,
+            88vw,
+            calc(78vh * 1.75)
+        );
+
+    aspect-ratio: 1.75 / 1;
+
+    top: 50%;
+    left: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    transform-style: preserve-3d;
+
+    container-type: inline-size;
+
+    z-index: 5;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   CARD
+========================================================= */
+
+/*
+   The card is exactly the size of the stage.
+
+   NO translate() here.
+
+   JavaScript owns:
+
+       transform: rotateY(...)
+
+   This prevents CSS centering and JS rotation from
+   overwriting each other.
+*/
+
+.card {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    aspect-ratio: 1.75 / 1;
+
+    transform-style: preserve-3d;
+
+    transform-origin: center center;
+
+    will-change: transform;
+
+    pointer-events: auto;
+}
+
+
+/* =========================================================
+   CARD FACES
+========================================================= */
+
+.card-face {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+
+    border:
+        1px solid
+        rgba(255,255,255,.14);
+
+    border-radius:
+        clamp(
+            12px,
+            2.25cqw,
+            22px
+        );
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    transform-style: preserve-3d;
+}
+
+
+/* =========================================================
+   FRONT
+========================================================= */
+
+.card-front {
+    --s: 25px;
+
+    --c1: #292302;
+    --c2: #04192c;
+
+    --l1:
+        #0000 48%,
+        var(--c1) 0 52%,
+        #0000 0;
+
+    --l2:
+        #0000 1.3%,
+        var(--c2) 0 32%,
+        #0000 0;
+
+    background:
+        linear-gradient(-45deg, var(--l2)),
+        linear-gradient(45deg, var(--l1)),
+        linear-gradient(45deg, var(--l2))
+            calc(var(--s) / 2)
+            calc(var(--s) / 2),
+        linear-gradient(-45deg, var(--l1))
+            var(--c2);
+
+    background-size:
+        calc(2 * var(--s)) var(--s),
+        var(--s) var(--s);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.04),
+        inset 0 -30px 60px rgba(0,0,0,.18);
+}
+
+
+/* =========================================================
+   FRONT PATTERN
+========================================================= */
+
+.front-pattern {
+    position: absolute;
+
+    width: 58cqw;
+    aspect-ratio: 1 / 1;
+
+    top: -2%;
+    right: -29%;
+
+    z-index: 1;
+
+    pointer-events: none;
+
+    transform:
+        rotate(9.6deg);
+}
+
+
+.front-pattern img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   FRONT CONTENT
+========================================================= */
+
+.front-content {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    padding:
+        clamp(
+            16px,
+            5.8cqw,
+            42px
+        );
+
+    box-sizing: border-box;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    z-index: 5;
+}
+
+
+/* =========================================================
+   FRONT CENTER
+========================================================= */
+
+.front-center {
+    position: relative;
+
+    width: 58%;
+
+    min-width: 0;
+
+    z-index: 10;
+}
+
+
+.card-front h1 {
+    margin:
+        clamp(
+            16px,
+            12cqw,
+            50px
+        )
+        0
+        0;
+
+    font-size:
+        clamp(
+            24px,
+            10cqw,
+            56px
+        );
+
+    line-height: .86;
+
+    font-weight: 500;
+
+    letter-spacing: -.055em;
+
+    color: #dbb63d;
+}
+
+
+.front-center p {
+    margin:
+        3px 0 0 4px;
+
+    font:
+        400
+        clamp(
+            7px,
+            1.5cqw,
+            11px
+        ) / 1.4
+        "Courier New",
+        monospace;
+
+    color: #fefefe;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   BACK
+========================================================= */
+
+.card-back {
+    position: absolute;
+
+    inset: 0;
+
+    padding:
+        clamp(
+            16px,
+            5.8cqw,
+            42px
+        );
+
+    box-sizing: border-box;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    overflow: hidden;
+
+    --s: 30px;
+
+    --c1: #d4af37;
+    --c2: #cba94c;
+
+    --_g:
+        var(--c1) 0 100%,
+        #0e0d0d00 102%;
+
+    background:
+        conic-gradient(
+            #4b313100 75%,
+            var(--_g)
+        )
+        calc(var(--s) / 4)
+        calc(var(--s) / 4),
+
+        radial-gradient(
+            65% 65% at 50% -50%,
+            var(--_g)
+        ),
+
+        radial-gradient(
+            65% 65% at -50% 50%,
+            var(--_g)
+        ),
+
+        radial-gradient(
+            65% 65% at 50% 150%,
+            var(--_g)
+        ),
+
+        radial-gradient(
+            65% 65% at 150% 50%,
+            var(--_g)
+        )
+        var(--c2);
+
+    background-size:
+        var(--s) var(--s);
+
+    transform:
+        rotateY(180deg);
+}
+
+
+/* =========================================================
+   BACK PATTERN
+========================================================= */
+
+.back-pattern {
+    position: absolute;
+
+    width: 25cqw;
+
+    aspect-ratio: 1 / 1;
+
+   bottom: -15%;
+    right: 50%;
+
+    z-index: 1;
+
+    pointer-events: none;
+}
+
+
+.back-pattern img {
+    display: block;
+
+    width: 60%;
+    height: 60%;
+
+    object-fit: contain;
+    object-position: center;
+
+    pointer-events: none;
+}
+
+
+/*=================================================================
+            pattern 2
+
+==================================================================*/
+
+
+.back-pattern2 {
+    position: absolute;
+
+    width: 60cqw;
+
+    aspect-ratio: 1 / 1;
+
+    top: 0%;
+    right: -30%;
+
+    z-index: 1;
+
+    pointer-events: none;
+}
+
+
+.back-pattern2 img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   QR LABEL
+========================================================= */
+
+.card-back .qr-label {
+    position: absolute;
+
+    top: 81%;
+    right: 13%;
+
+    z-index: 5;
+
+    font:
+        800
+        clamp(
+            6px,
+            1.35cqw,
+            10px
+        ) / 1.45
+        "IBM Plex Mono",
+        monospace;
+
+    letter-spacing: .12em;
+
+    text-align: center;
+
+    color: rgb(7, 27, 46);
+
+    white-space: nowrap;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   BACK CONTENT
+========================================================= */
+
+.back-content {
+    position: relative;
+
+    width: 100%;
+
+    min-width: 0;
+
+    z-index: 2;
+}
+
+
+.card-back h2 {
+    margin: 0;
+
+    font-size:
+        clamp(
+            20px,
+            5.6cqw,
+            42px
+        );
+
+    line-height: .9;
+
+    font-weight: 700;
+
+    letter-spacing: -.045em;
+
+    color: #08223a;
+}
+
+
+.back-name {
+    margin:
+        clamp(
+            5px,
+            1.5cqw,
+            12px
+        )
+        0
+        0;
+
+    font:
+        645
+        clamp(
+            8px,
+            5cqw,
+            14px
+        ) / 1.2
+        "Courier New",
+        monospace;
+
+    color: #08223a;
+}
+
+
+.back-role {
+    margin-bottom: 0;
+
+    font:
+        645
+        clamp(
+            7px,
+            1.8cqw,
+            11px
+        ) / 1.2
+        "Courier New",
+        monospace;
+
+    letter-spacing: .04em;
+
+    color: #08223a;
+}
+
+
+/* =========================================================
+   BACK DIVIDER
+========================================================= */
+
+.back-divider {
+    width: 70%;
+
+    height: 1px;
+
+    margin:
+        clamp(
+            7px,
+            1.5cqw,
+            12px
+        )
+        0;
+
+    background:
+        rgba(8,34,58,.18);
+}
+
+
+/* =========================================================
+   CONTACT INFO
+========================================================= */
+
+.contact-info {
+    width:
+        min(
+            390px,
+            100%
+        );
+
+    margin-top:
+        clamp(
+            9px,
+            2.2cqw,
+            18px
+        );
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap:
+        clamp(
+            3px,
+            .65cqw,
+            5px
+        );
+}
+
+
+.contact-item {
+    display: flex;
+
+    align-items: center;
+
+    gap:
+        clamp(
+            6px,
+            1.4cqw,
+            11px
+        );
+
+    min-height:
+        clamp(
+            22px,
+            3.4cqw,
+            30px
+        );
+
+    padding:
+        clamp(
+            3px,
+            .55cqw,
+            4px
+        )
+        0;
+
+    text-decoration: none;
+
+    color: inherit;
+
+    font-weight: 545;
+
+    transition:
+        transform .25s ease;
+
+    min-width: 0;
+}
+
+
+.contact-item:hover {
+    transform:
+        translateX(
+            clamp(
+                3px,
+                .55cqw,
+                5px
+            )
+        );
+}
+
+.contact-item:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+
+
+.contact-icon-img {
+    flex:
+        0 0
+        clamp(
+            17px,
+            5cqw,
+            24px
+        );
+
+    width:
+        clamp(
+            17px,
+            5cqw,
+            24px
+        );
+
+    height:
+        clamp(
+            17px,
+            5cqw,
+            24px
+        );
+
+    object-fit: contain;
+}
+
+
+.contact-copy {
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap:
+        clamp(
+            1px,
+            .25cqw,
+            2px
+        );
+
+    overflow: hidden;
+}
+
+
+.contact-copy strong {
+    font-size: clamp(7px, 2.2cqw, 15px);
+    font-weight: 550;
+    line-height: 1.2;
+    font-family:
+        "Inter",
+        "Roboto",
+        -apple-system,
+        sans-serif;
+
+    color: #000000;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+.contact-copy small {
+    font-size: clamp(5.5px, 3cqw, 9px);
+    font-weight: 500;
+    line-height: 1.2;
+    font-family: "Courier New", monospace;
+
+    color: #232323;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* =========================================================
+   BACK BOTTOM
+========================================================= */
+
+.back-bottom {
+    position: relative;
+
+    z-index: 5;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap:
+        clamp(
+            6px,
+            1.3cqw,
+            10px
+        );
+
+    padding-top:
+        clamp(
+            6px,
+            1.8cqw,
+            14px
+        );
+
+    font:
+        400
+        clamp(
+            6px,
+            1cqw,
+            8px
+        )
+        "Courier New",
+        monospace;
+
+    letter-spacing: .13em;
+
+    color: #4d4d4d;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .contact-card-section {
+        padding:
+            50px
+            clamp(
+                24px,
+                5vw,
+                50px
+            );
+    }
+
+
+    .contact-label {
+        top: 42px;
+
+        left:
+            clamp(
+                24px,
+                5vw,
+                50px
+            );
+    }
+
+
+    .card-section {
+        height: 210vh;
+    }
+
+
+    .scene {
+        perspective:
+            clamp(
+                1000px,
+                150vw,
+                1500px
+            );
+
+        perspective-origin:
+            50% 47%;
+    }
+
+
+    .card-stage {
+        width:
+            min(
+                720px,
+                88vw,
+                calc(78vh * 1.75)
+            );
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .contact-card-section {
+        padding:
+            30px 18px;
+    }
+
+
+    .contact-label {
+        top: 28px;
+        left: 18px;
+
+        font-size: 9px;
+    }
+
+
+    .card-section {
+        height: 205vh;
+    }
+
+
+    .scene {
+        perspective:
+            clamp(
+                850px,
+                240vw,
+                1200px
+            );
+
+        perspective-origin:
+            50% 46%;
+    }
+
+
+    /*
+       MOBILE CARD SIZE
+
+       The card remains 1.75:1.
+
+       Width is limited by both viewport width
+       and viewport height.
+    */
+
+    .card-stage {
+        width:
+            min(
+                94vw,
+                calc(76vh * 1.75)
+            );
+    }
+
+
+    .front-center {
+        width: 62%;
+    }
+
+
+    .front-pattern {
+        width: 62cqw;
+
+        right: -29%;
+    }
+
+
+    .back-content {
+        width: 92%;
+    }
+
+
+    .card-shadow {
+        width:
+            min(
+                65vw,
+                330px
+            );
+
+        height: 38px;
+
+        top: 68%;
+
+        filter:
+            blur(18px);
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL PHONES
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .contact-card-section {
+        padding:
+            28px 14px;
+    }
+
+
+    .contact-label {
+        left: 14px;
+    }
+
+
+    .card-stage {
+        width:
+            min(
+                97vw,
+                calc(74vh * 1.75)
+            );
+    }
+
+
+    .front-center {
+        width: 64%;
+    }
+}
+
+
+/* =========================================================
+   MOBILE LANDSCAPE
+========================================================= */
+
+@media
+    (max-width: 900px)
+    and (orientation: landscape) {
+
+    .contact-card-section {
+        padding-top: 35px;
+        padding-bottom: 35px;
+    }
+
+
+    .card-section {
+        height: 220vh;
+    }
+
+
+    .scene {
+        perspective:
+            clamp(
+                1000px,
+                140vw,
+                1400px
+            );
+
+        perspective-origin:
+            50% 48%;
+    }
+
+
+    /*
+       In landscape, height becomes the limiting
+       dimension automatically.
+    */
+
+    .card-stage {
+        width:
+            min(
+                720px,
+                82vw,
+                calc(82vh * 1.75)
+            );
+
+        top: 52%;
+    }
+}
+
+
+/* =========================================================
+   TABLET / FOLDABLE RANGE
+========================================================= */
+
+@media
+    (min-width: 601px)
+    and (max-width: 1100px) {
+
+    .card-stage {
+        width:
+            min(
+                720px,
+                86vw,
+                calc(78vh * 1.75)
+            );
+    }
+}
+
+
+/* =========================================================
+   LARGE TABLETS
+========================================================= */
+
+@media
+    (min-width: 1101px)
+    and (max-width: 1400px) {
+
+    .card-stage {
+        width:
+            min(
+                720px,
+                72vw,
+                calc(80vh * 1.6)
+            );
+    }
+}
+
+
+/* =========================================================
+   LARGE DESKTOP
+========================================================= */
+
+@media (min-width: 1600px) {
+
+    .card-stage {
+        width: 720px;
+    }
+
+
+    .card-shadow {
+        width: 540px;
+    }
+}
+
+
+/* =========================================================
+   TOUCH DEVICES
+========================================================= */
+
+@media (hover: none) {
+
+    .contact-item:hover {
+        transform: none;
+    }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+
+    .contact-item {
+        transition: none;
+    }
+
+
+    .card {
+        will-change: auto;
+        transition: none !important;
+    }
+
+    .card-shadow {
+        will-change: auto;
+    }
+}

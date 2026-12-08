@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Project Case Study — Shuvro Sarker</title>
+
+    <!-- ==================== FONTS ==================== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- ==================== STYLESHEETS ==================== -->
+    <link rel="stylesheet" href="./style/style.css">
+    <link rel="stylesheet" href="./style/style1.css">
+    <link rel="stylesheet" href="./style/project.css">
+</head>
+
+<body>
+
+    <!-- ==================== MOBILE HEADER ==================== -->
+    <header class="mobile-header">
+        <div class="mobile-brand">
+            <a href="index.html" class="mobile-monogram">SS</a>
+            <div class="mobile-brand-info">
+                <div class="mobile-name">Shuvro Sarker</div>
+                <div class="mobile-role">Engineer · Researcher</div>
+            </div>
+        </div>
+
+        <button
+            class="mobile-menu"
+            id="mobileMenu"
+            type="button"
+            aria-label="Open navigation"
+            aria-expanded="false"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <!-- ==================== SIDEBAR ==================== -->
+    <aside class="sidebar">
+        <div class="sidebar-top">
+            <a href="index.html" class="monogram">SS</a>
+            <div>
+                <a href="index.html" class="sidebar-name">Shuvro Sarker</a>
+                <div class="sidebar-role">
+                    Engineer <span>·</span> Researcher
+                </div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+            <div class="sidebar-label">Index</div>
+            <a href="index.html#about"><span>01</span>About</a>
+            <a href="index.html#experience"><span>02</span>Experience</a>
+            <a href="index.html#projects" class="active"><span>03</span>Projects</a>
+            <a href="index.html#research"><span>04</span>Research</a>
+            <a href="index.html#engineering"><span>05</span>Engineering</a>
+            <a href="index.html#education"><span>06</span>Education</a>
+            <a href="index.html#contact"><span>07</span>Contact</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="mailto:shuvrosarker.247@gmail.com">EMAIL ↗</a>
+            <a href="https://www.linkedin.com/in/shuvrosarker" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a>
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+
+            <div class="theme-switch">
+                <span class="theme-label" id="themeLabel">LIGHT MODE</span>
+                <button
+                    class="theme-toggle"
+                    id="themeToggle"
+                    type="button"
+                    aria-label="Toggle light and dark mode"
+                >
+                    <div class="theme-toggle-track"></div>
+                </button>
+            </div>
+
+            <div class="availability">
+                <span class="availability-dot"></span>
+                AVAILABLE FOR RESEARCH
+            </div>
+        </div>
+    </aside>
+
+    <!-- ==================== MAIN SITE ==================== -->
+    <div class="site">
+        <div class="page">
+
+            <!-- COVER -->
+            <header class="cover cs-cover">
+                <div class="cover-shape"></div>
+            </header>
+
+            <!-- TOP BAR -->
+            <div class="cs-topbar">
+                <div class="cs-breadcrumb">
+                    03 · PROJECTS <span>/</span> <span id="csSlugLabel">CASE STUDY</span>
+                </div>
+                <a href="index.html#projects" class="section-button">
+                    ← BACK TO PROJECTS
+                </a>
+            </div>
+
+            <main class="content">
+
+                <!-- HERO + SPEC GRID -->
+                <section class="cs-hero">
+                    <span class="cs-kicker" id="csKicker">SYSTEM ARCHITECTURE</span>
+                    <h1 class="cs-title" id="csTitle">Loading project...</h1>
+                    <p class="cs-subtitle" id="csSubtitle"></p>
+
+                    <div class="cs-specs" id="csSpecs"></div>
+                </section>
+
+                <!-- SYSTEM FLOW DIAGRAM -->
+                <section class="cs-stage">
+                    <div class="section-label">System Execution Flow</div>
+
+                    <div class="cs-diagram">
+                        <div class="cs-diagram-header">
+                            <span id="csDiagramTitle">PROTOCOL PIPELINE</span>
+                            <span class="cs-diagram-badge" id="csDiagramBadge">VERIFIED ARCHITECTURE</span>
+                        </div>
+
+                        <div class="cs-flow" id="csFlow"></div>
+                    </div>
+
+                    <p class="cs-caption" id="csCaption"></p>
+                </section>
+
+                <!-- TWO-COLUMN TECHNICAL DOSSIER -->
+                <section class="cs-body">
+                    <div>
+                        <div class="cs-block">
+                            <div class="section-label">01 · Problem &amp; Motivation</div>
+                            <h2 class="cs-heading" id="csProblemHeading">Context</h2>
+                            <p class="cs-prose" id="csOverview"></p>
+                        </div>
+
+                        <div class="cs-block">
+                            <div class="section-label">02 · Architecture &amp; Security Design</div>
+                            <h2 class="cs-heading">Implementation Details</h2>
+                            <ul class="cs-bullets" id="csArchitecture"></ul>
+                        </div>
+
+                        <div class="cs-block">
+                            <div class="section-label">03 · Evaluation &amp; Outcomes</div>
+                            <h2 class="cs-heading">Measurable Results</h2>
+                            <ul class="cs-bullets" id="csOutcomes"></ul>
+                        </div>
+                    </div>
+
+                    <!-- STICKY SIDEBAR -->
+                    <aside class="cs-aside">
+                        <div class="cs-aside-group">
+                            <div class="cs-aside-title">Technology Stack</div>
+                            <div class="cs-chips" id="csChips"></div>
+                        </div>
+
+                        <div class="cs-aside-group">
+                            <div class="cs-aside-title">Security &amp; Threat Focus</div>
+                            <div class="cs-chips" id="csSecurityChips"></div>
+                        </div>
+
+                        <div class="cs-aside-group">
+                            <div class="cs-aside-title">References &amp; Links</div>
+                            <div class="cs-action-list" id="csLinks"></div>
+                        </div>
+                    </aside>
+                </section>
+
+                <!-- ENGINEERING PILLARS MATRIX -->
+                <section class="cs-matrix-section">
+                    <div class="section-label">04 · Core Engineering Pillars</div>
+                    <div class="engineering-grid" id="csPillars"></div>
+                </section>
+
+                <!-- PREVIOUS / NEXT CASE STUDY -->
+                <nav class="cs-pager" aria-label="Project pagination">
+                    <a href="#" class="cs-pager-link" id="csPrevLink">
+                        <div class="cs-pager-dir">← PREVIOUS CASE STUDY</div>
+                        <div class="cs-pager-name" id="csPrevName">—</div>
+                    </a>
+                    <a href="#" class="cs-pager-link cs-pager-link--next" id="csNextLink">
+                        <div class="cs-pager-dir">NEXT CASE STUDY →</div>
+                        <div class="cs-pager-name" id="csNextName">—</div>
+                    </a>
+                </nav>
+
+            </main>
+
+            <!-- FOOTER -->
+            <footer class="footer">
+                <span>SHUVRO SARKER</span>
+                <span>ENGINEER · RESEARCHER · 2026</span>
+            </footer>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="project.js"></script>
+</body>
+
+</html>

@@ -1,469 +1,1195 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title id="page-title">Portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Shuvro Sarker — Engineer & Researcher
+    </title>
+
+    <!-- ==================== FONTS ==================== -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- ==================== STYLESHEETS ==================== -->
+
+    <link rel="stylesheet" href="./style/style.css">
+    <link rel="stylesheet" href="./style/style1.css">
+
 </head>
 
 <body>
-<div class="layout">
 
-<aside class="sidebar">
-    <a href="#about" class="identity">
-        <div class="monogram" data-bind="site.monogram">SS</div>
-        <div class="name" data-bind="site.name">Shuvro Sarker</div>
-        <div class="role" data-bind="site.role">BLOCKCHAIN ENGINEER<br>&amp; RESEARCHER</div>
-    </a>
+    <!-- ==================== MOBILE HEADER ==================== -->
 
-    <button class="mobile-menu-toggle" aria-label="Open navigation" aria-expanded="false">
-        ☰
-    </button>
+    <header class="mobile-header">
 
-    <div class="index-label">INDEX</div>
-    <nav class="index" id="sidebar-index"></nav>
+        <div class="mobile-brand">
 
-    <div class="sidebar-bottom">
-        <div class="sidebar-links">
-            <a id="cv-link" href="cv.pdf">↓ DOWNLOAD CV</a>
-            <a id="github-link" href="#">↗ GITHUB</a>
-            <a id="linkedin-link" href="#">↗ LINKEDIN</a>
-        </div>
-
-        <div class="sidebar-status" id="status">
-            <span class="status-dot"></span> OPEN TO OPPORTUNITIES
-        </div>
-    </div>
-</aside>
-
-<main class="main">
-    <div class="content" id="portfolio-content"></div>
-</main>
-
-</div>
-
-<script>
-const DATA_URL="./data.json";
-
-const esc=(v="")=>String(v).replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
-}[c]));
-
-const link=(url,label,cls="")=>
-    `<a href="${esc(url||"#")}" class="${cls}">${esc(label)}</a>`;
-
-async function loadData(){
-    const r=await fetch(`${DATA_URL}?v=${Date.now()}`);
-    if(!r.ok)throw new Error("Could not load data.json");
-    return r.json();
-}
-
-function renderSidebar(d){
-    document.querySelector("#sidebar-index").innerHTML=d.navigation.map(x=>
-        `<a href="#${esc(x.target)}"><span>${esc(x.number)}</span>${esc(x.label)}</a>`
-    ).join("");
-
-    document.querySelector("#cv-link").href=d.links.cv;
-    document.querySelector("#github-link").href=d.links.github;
-    document.querySelector("#linkedin-link").href=d.links.linkedin;
-
-    const status=document.querySelector("#status");
-    status.style.display=d.settings.showStatus?"":"none";
-}
-
-function header(s){
-    return `<div class="section-header">
-        <div><span class="section-number">${esc(s.number)}</span>
-        <span class="section-title">${esc(s.title)}</span></div>
-        ${s.note?`<div class="section-note">${esc(s.note)}</div>`:""}
-    </div>`;
-}
-
-function renderAbout(d){
-    return `<section class="hero" id="about">
-
-        <div class="profile-cover">
-            <div class="cover-grid">
-                <img src="${esc(d.images.cover)}" alt="Cover Banner" class="cover-photo">
-            </div>
-        </div>
-
-        <div class="profile-header">
-            <div class="profile-photo-wrap">
-                <img src="${esc(d.images.profile)}" alt="${esc(d.site.name)}" class="profile-photo">
+            <div class="mobile-monogram">
+                SS
             </div>
 
-            <div class="profile-main">
-                <div class="profile-name-row">
-                    <h1>${esc(d.site.name)}</h1>
-                    ${d.settings.showVerified?`<span class="profile-verified">✓</span>`:""}
+            <div class="mobile-brand-info">
+
+                <div class="mobile-name">
+                    Shuvro Sarker
                 </div>
 
-                <div class="profile-role">${esc(d.profile.location)}</div>
-                <div class="profile-specialties">${esc(d.profile.specialties)}</div>
-                <div class="profile-location">${esc(d.profile.focus)}</div>
-
-                <div class="profile-actions">
-                    ${link(d.links.cv,"DOWNLOAD CV","button primary")}
-                    ${link(d.links.github,"GITHUB","button")}
-                    ${link("#contact","CONTACT","button")}
+                <div class="mobile-role">
+                    Engineer · Researcher
                 </div>
+
             </div>
+
         </div>
 
-        <div class="profile-highlights">
-            ${d.quotes.map(q=>`
-                <article class="profile-highlight">
-                    <h3>${esc(q.text)}</h3>
-                    <p class="quote-text">
-                        <span class="quote-author">— ${esc(q.author)}</span>
+        <button
+            class="mobile-menu"
+            id="mobileMenu"
+            type="button"
+            aria-label="Open navigation"
+            aria-expanded="false"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+    </header>
+
+
+    <div
+        class="mobile-overlay"
+        id="mobileOverlay"
+    ></div>
+
+
+    <!-- ==================== SIDEBAR ==================== -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-top">
+
+            <div class="monogram">
+                SS
+            </div>
+
+            <div>
+
+                <div class="sidebar-name">
+                    Shuvro Sarker
+                </div>
+
+                <div class="sidebar-role">
+                    Engineer
+                    <span>·</span>
+                    Researcher
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <nav
+            class="sidebar-nav"
+            aria-label="Main navigation"
+        >
+
+            <div class="sidebar-label">
+                Index
+            </div>
+
+            <a
+                href="#about"
+                class="active"
+            >
+                <span>01</span>
+                About
+            </a>
+
+            <a href="#experience">
+                <span>02</span>
+                Experience
+            </a>
+
+            <a href="#projects">
+                <span>03</span>
+                Projects
+            </a>
+
+            <a href="#research">
+                <span>04</span>
+                Research
+            </a>
+
+            <a href="#engineering">
+                <span>05</span>
+                Engineering
+            </a>
+
+            <a href="#education">
+                <span>06</span>
+                Education
+            </a>
+
+            <a href="#contact">
+                <span>07</span>
+                Contact
+            </a>
+
+        </nav>
+
+
+        <!-- SIDEBAR FOOTER -->
+
+        <div class="sidebar-bottom">
+
+            <a href="mailto:your@email.com">
+                EMAIL ↗
+            </a>
+
+            <a
+                href="https://www.linkedin.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                LINKEDIN ↗
+            </a>
+
+            <a
+                href="https://github.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                GITHUB ↗
+            </a>
+
+
+            <!-- THEME SWITCH -->
+
+            <div class="theme-switch">
+
+                <span
+                    class="theme-label"
+                    id="themeLabel"
+                >
+                    LIGHT MODE
+                </span>
+
+                <button
+                    class="theme-toggle"
+                    id="themeToggle"
+                    type="button"
+                    aria-label="Toggle light and dark mode"
+                >
+                    <div class="theme-toggle-track"></div>
+                </button>
+
+            </div>
+
+
+            <!-- AVAILABILITY -->
+
+            <div class="availability">
+
+                <span class="availability-dot"></span>
+                AVAILABLE FOR RESEARCH
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ==================== MAIN SITE ==================== -->
+
+    <div class="site">
+
+        <div class="page">
+
+
+            <!-- ==================== COVER ==================== -->
+
+            <header class="cover">
+
+                <div class="cover-shape"></div>
+
+            </header>
+
+
+            <!-- ==================== PROFILE ==================== -->
+
+            <section class="profile">
+
+                <div class="profile-photo">
+
+                    <img
+                        src="./image/profile/ss.png"
+                        alt="Shuvro Sarker"
+                    >
+
+                </div>
+
+
+                <div class="profile-row">
+
+                    <div>
+
+                        <h1 class="profile-name">
+                            Shuvro Sarker
+                        </h1>
+
+                        <div class="profile-title">
+                            SMART CONTRACT AUDITING • WEB3 SECURITY • DECENTRALIZED SYSTEMS
+                        </div>
+
+                        <div class="profile-location">
+                            ◉ Dhaka, Bangladesh
+                        </div>
+
+                    </div>
+
+
+                    <!-- PROFILE ACTIONS -->
+
+                    <div class="profile-actions">
+
+                        <a
+                            class="social"
+                            href="https://github.com/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="GitHub"
+                        >
+                            GH
+                        </a>
+
+                        <a
+                            class="social"
+                            href="https://www.linkedin.com/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="LinkedIn"
+                        >
+                            IN
+                        </a>
+
+                        <a
+                            class="social"
+                            href="mailto:your@email.com"
+                            aria-label="Email"
+                        >
+                            @
+                        </a>
+
+                        <a
+                            class="contact-button"
+                            href="#contact"
+                        >
+                            Get in touch
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================== MAIN CONTENT ==================== -->
+
+            <main class="content">
+
+
+                <!-- ==================== 01 · ABOUT ==================== -->
+
+                <section
+                    class="section reveal"
+                    id="about"
+                >
+
+                    <div class="section-label">
+                        About Me
+                    </div>
+
+                    <p class="about-text">
+                        Web3 security engineer and researcher focused on 
+                        <span class="accent">
+                            secure Web3 systems.
+                        </span>
                     </p>
-                </article>
-            `).join("")}
-        </div>
 
-        <div class="profile-about">
-            <div class="profile-about-label">SKILLS</div>
-            <div class="skills-container">
-                ${d.skills.map(s=>`
-                    <div class="skill-badge">
-                        ${s.icon?`<span class="skill-icon">◆</span>`:""}
-                        <span>${esc(s.name)}</span>
+                    <p class="about-description">
+                       My work centers on smart contract auditing, understanding EVM execution internals, and exploring privacy-preserving technologies such as Zero-Knowledge Proofs and Trusted Execution Environments. I combine performance analysis with published IEEE research to evaluate protocol behavior, identify edge cases, and uncover vulnerabilities before production.
+                    </p>
+
+
+                    <!-- TECHNICAL CAPABILITIES -->
+
+                    <div class="capabilities">
+
+                        <div class="capabilities-title">
+                            Technical Capabilities
+                        </div>
+
+                        <div class="tags">
+
+                            <span class="tag">
+                                Solidity
+                            </span>
+
+                            <span class="tag">
+                                Smart Contract Auditing
+                            </span>
+
+                            <span class="tag">
+                                EVM Internals
+                            </span>
+
+                            <span class="tag">
+                                Foundry
+                            </span>
+
+                            <span class="tag">
+                                Vulnerability Analysis
+                            </span>
+
+                            <span class="tag">
+                                Gas Optimization
+                            </span>
+
+                            <span class="tag">
+                                Ethereum
+                            </span>
+
+                            <span class="tag">
+                                DeFi
+                            </span>
+
+                            <span class="tag">
+                                Zero-Knowledge Proofs
+                            </span>
+
+                            <span class="tag">
+                                Polygon
+                            </span>
+
+                            <span class="tag">
+                                IPFS
+                            </span>
+
+                            <span class="tag">
+                                Node.js
+                            </span>
+
+                            <span class="tag">
+                                Express.js
+                            </span>
+
+                        </div>
+
                     </div>
-                `).join("")}
-            </div>
+
+                </section>
+
+
+                <!-- ==================== 02 · EXPERIENCE ==================== -->
+
+                <section
+                    class="section reveal"
+                    id="experience"
+                >
+
+                    <div class="section-label">
+                        Experience
+                    </div>
+
+                    <div class="timeline">
+
+                        <article class="timeline-item">
+
+                            <div class="timeline-date">
+                                CURRENT
+                            </div>
+
+                            <div>
+
+                                <h3 class="timeline-title">
+                                    Junior Coordinator & Developer Intern
+                                </h3>
+
+                                <div class="timeline-company">
+                                    Boolean Force
+                                </div>
+
+                                <p class="timeline-description">
+                                    Worked across development tasks and team coordination during a 3-month internship. Assisted with technical implementation, workflow coordination, and structured problem-solving across project deliverables.
+                                </p>
+
+                            </div>
+
+                        </article>
+
+
+                        <article class="timeline-item">
+
+                            <div class="timeline-date">
+                                2024 — 2025
+                            </div>
+
+                            <div>
+
+                                <h3 class="timeline-title">
+                                    Blockchain & Security Projects
+                                </h3>
+
+                                <div class="timeline-company">
+                                    Academic / Research
+                                </div>
+
+                                <p class="timeline-description">
+                                    Developed blockchain systems involving
+                                    smart contracts, decentralized storage,
+                                    zero-knowledge proofs, and security-focused
+                                    architectures.
+                                </p>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+ <!-- ==================== 03 · PROJECTS ==================== -->
+
+                <section
+                    class="section reveal"
+                    id="projects"
+                >
+
+                    <div class="section-header">
+
+                        <div class="section-label">
+                            Featured Work
+                        </div>
+
+                        <button
+                            type="button"
+                            class="section-button"
+                            id="viewAllProjects"
+                            aria-expanded="false"
+                        >
+                            View All
+                        </button>
+
+                    </div>
+
+
+                    <div class="projects" id="projectsGrid">
+
+                        <a class="project" href="project.html?id=smartagrochain">
+
+                            <div class="project-image">
+
+                                <div class="project-placeholder">
+                                    SMARTAGROCHAIN
+                                </div>
+
+                            </div>
+
+                            <h3 class="project-title">
+                                SmartAgroChain
+                            </h3>
+
+                            <div class="project-meta">
+                                Blockchain · Smart Contracts
+                            </div>
+
+                            <p class="project-description">
+                                Blockchain-based agricultural supply chain
+                                system enabling direct farmer-to-retailer
+                                transactions, transparent pricing, bidding,
+                                escrow, and automated settlement.
+                            </p>
+
+                        </a>
+
+
+                        <a class="project" href="project.html?id=deepshield">
+
+                            <div class="project-image">
+
+                                <div class="project-placeholder">
+                                    DEEPSHIELD
+                                </div>
+
+                            </div>
+
+                            <h3 class="project-title">
+                                DeepShield
+                            </h3>
+
+                            <div class="project-meta">
+                                Blockchain · Security
+                            </div>
+
+                            <p class="project-description">
+                                Blockchain-powered defense against election
+                                deepfakes using Polygon, zero-knowledge
+                                proofs, IPFS, and smart contracts.
+                            </p>
+
+                        </a>
+
+
+
+
+
+                    </div>
+
+                </section>
+
+
+                <!-- ==================== 04 · RESEARCH ==================== -->
+
+                <section
+                    class="section reveal"
+                    id="research"
+                >
+
+                    <div class="section-label">
+                        Research
+                    </div>
+
+                    <div class="research-list">
+
+                        <article class="research-item">
+
+                            <div class="research-year">
+                                2024
+                            </div>
+
+                            <div>
+
+                                <h3 class="research-title">
+                                    SmartAgroChain: Revolutionizing Agricultural Supply Chains with Blockchain Technology
+                                </h3>
+
+                                <p class="research-description">
+                                    Decentralized agricultural supply chain system using smart contracts for transparent bidding, escrow, and tracking.
+                                </p>
+
+                                <div class="research-doi">
+                                    IEEE BuildSEC 2024 •
+                                    <a
+                                        href="https://doi.org/10.1109/BuildSEC64048.2024.00015"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                   DOI: 10.1109/BuildSEC64048.2024.00015
+                                    </a> 
+                                </div>
+
+                            </div>
+
+                            <div class="research-status">
+                                PUBLISHED
+                            </div>
+
+                        </article>
+
+
+                        <article class="research-item">
+
+                            <div class="research-year">
+                                2025
+                            </div>
+
+                            <div>
+
+                                <h3 class="research-title">
+                                    ADDomics: Enhancing Multiomics Fusion with Autoencoders and Deep Neural Networks
+                                </h3>
+
+                                <p class="research-description">
+                                   Deep learning approach combining autoencoders and neural networks for multiomics data fusion.    
+                                </p>
+
+                                <div class="research-doi">
+                                    IEEE TENSYMP 2025 • 
+                                    <a
+                                        href="https://doi.org/10.1109/TENSYMP63728.2025.11144973"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                    DOI: 10.1109/TENSYMP63728.2025.11144973
+                                    </a> 
+                                    
+                                </div>
+
+                            </div>
+
+                            <div class="research-status">
+                                PUBLISHED
+                            </div>
+
+                        </article>
+
+
+                    </div>
+
+                </section>
+
+
+                <!-- ==================== 05 · ENGINEERING ==================== -->
+
+                <section
+                    class="section reveal"
+                    id="engineering"
+                >
+
+                    <div class="section-label">
+                        Technical Capabilities
+                    </div>
+
+
+                    <!-- ENGINEERING GRID -->
+
+                    <div class="engineering-grid">
+
+                        <article class="engineering-item">
+
+                            <div class="engineering-number">
+                                01
+                            </div>
+
+                            <h3>
+                                Smart Contracts
+                            </h3>
+
+                            <p>
+                                Solidity development, EVM execution,
+                                contract testing, gas optimization,
+                                and OpenZeppelin-based architecture.
+                            </p>
+
+                        </article>
+
+
+                        <article class="engineering-item">
+
+                            <div class="engineering-number">
+                                02
+                            </div>
+
+                            <h3>
+                                Security Research
+                            </h3>
+
+                            <p>
+                                Vulnerability analysis, invariant reasoning,
+                                fuzzing, threat modeling, and protocol
+                                attack-surface assessment.
+                            </p>
+
+                        </article>
+
+
+                        <article class="engineering-item">
+
+                            <div class="engineering-number">
+                                03
+                            </div>
+
+                            <h3>
+                                Blockchain Systems
+                            </h3>
+
+                            <p>
+                                Ethereum, Polygon, DeFi, decentralized storage,
+                                zero-knowledge systems, and blockchain
+                                architecture.
+                            </p>
+
+                        </article>
+
+
+                        <article class="engineering-item">
+
+                            <div class="engineering-number">
+                                04
+                            </div>
+
+                            <h3>
+                                Backend Infrastructure
+                            </h3>
+
+                            <p>
+                                Node.js, Express.js, APIs, wallet integrations,
+                                and supporting infrastructure for decentralized
+                                applications.
+                            </p>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- SKILLS -->
+
+                    <div class="skills">
+
+                        <div class="skills-heading">
+
+                            <span>
+                                Skills
+                            </span>
+
+                            <span>
+                                TECHNICAL STACK
+                            </span>
+
+                        </div>
+
+
+                        <div class="skills-list">
+
+                            <div class="skill-row">
+
+                                <div class="skill-category">
+                                    01
+                                </div>
+
+                                <div class="skill-name">
+                                    Blockchain
+                                </div>
+
+                                <div class="skill-tags">
+                                    <span>Ethereum</span>
+                                    <span>Polygon</span>
+                                    <span>EVM</span>
+                                    <span>DeFi</span>
+                                </div>
+
+                            </div>
+
+
+                            <div class="skill-row">
+
+                                <div class="skill-category">
+                                    02
+                                </div>
+
+                                <div class="skill-name">
+                                    Smart Contracts
+                                </div>
+
+                                <div class="skill-tags">
+                                    <span>Solidity</span>
+                                    <span>Foundry</span>
+                                    <span>OpenZeppelin</span>
+                                    <span>Contract Testing</span>
+                                    <span>Gas Optimization</span>
+                                </div>
+
+                            </div>
+
+
+                            <div class="skill-row">
+
+                                <div class="skill-category">
+                                    03
+                                </div>
+
+                                <div class="skill-name">
+                                    Security
+                                </div>
+
+                                <div class="skill-tags">
+                                    <span>Vulnerability Analysis</span>
+                                    <span>Fuzzing</span>
+                                    <span>Threat Modeling</span>
+                                    <span>Invariant Testing</span>
+                                    <span>Protocol Analysis</span>
+                                </div>
+
+                            </div>
+
+
+                            <div class="skill-row">
+
+                                <div class="skill-category">
+                                    04
+                                </div>
+
+                                <div class="skill-name">
+                                    Web3 Infrastructure
+                                </div>
+
+                                <div class="skill-tags">
+                                    <span>IPFS</span>
+                                    <span>Wallet Integration</span>
+                                    <span>MetaMask</span>
+                                    <span>WalletConnect</span>
+                                    <span>Zero-Knowledge Proofs</span>
+                                </div>
+
+                            </div>
+
+
+                            <div class="skill-row">
+
+                                <div class="skill-category">
+                                    05
+                                </div>
+
+                                <div class="skill-name">
+                                    Backend
+                                </div>
+
+                                <div class="skill-tags">
+                                    <span>Node.js</span>
+                                    <span>Express.js</span>
+                                    <span>REST APIs</span>
+                                </div>
+
+                            </div>
+
+
+                            <div class="skill-row">
+
+                                <div class="skill-category">
+                                    06
+                                </div>
+
+                                <div class="skill-name">
+                                    Development
+                                </div>
+
+                                <div class="skill-tags">
+                                    <span>Git</span>
+                                    <span>GitHub</span>
+                                    <span>Linux</span>
+                                    <span>JavaScript</span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ==================== 06 · EDUCATION ==================== -->
+
+                <section
+                    class="section reveal"
+                    id="education"
+                >
+
+                    <div class="section-label">
+                        Education
+                    </div>
+
+                    <div class="education-timeline">
+
+                        <article class="education-item">
+
+                            <div class="education-date">
+                                June 2020 — 2025
+                            </div>
+
+                            <div class="education-content">
+
+                                <h3>
+                                    United International University
+                                </h3>
+
+                                <div class="education-degree">
+                                    Bachelor of Science in Computer Science and Engineering
+                                </div>
+
+                                <p>
+                                    Bachelor of Science in Computer Science
+                                    and Engineering, with an academic focus
+                                    on secure systems, blockchain, and
+                                    distributed computing.
+                                </p>
+
+                                <div class="education-focus">
+
+                                    <span>
+                                        FOCUS
+                                    </span>
+
+                                    Computer Security · Blockchain ·
+                                    Distributed Systems · Algorithms ·
+                                    Software Engineering
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ==================== 07 · CONTACT ==================== -->
+
+                <section
+                    class="contact contact-card-section"
+                    id="contact"
+                >
+
+                    <div class="contact-label">
+                        07 · CONTACT
+                    </div>
+
+
+                    <!-- CONTACT CARD SCENE -->
+
+                    <div class="scene">
+
+                        <div class="ambient-light"></div>
+
+                        <div class="card-shadow"></div>
+
+
+                        <!-- CARD STAGE -->
+
+                        <div class="card-stage">
+
+                            <div
+                                class="card"
+                                id="card"
+                            >
+
+
+                                <!-- CARD FRONT -->
+
+                                <div class="card-face card-front">
+
+                                    <div class="front-pattern">
+
+                                        <img
+                                            src="./image/pattern/front_pattern.png"
+                                            alt=""
+                                        >
+
+                                    </div>
+
+
+                                    <div class="front-content">
+
+                                        <div class="front-center">
+
+                                            <h1>
+                                                SHUVRO<br>
+                                                SARKER
+                                            </h1>
+
+                                            <p>
+                                                Engineer · Researcher
+                                            </p>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- CARD BACK -->
+
+                                <div class="card-face card-back">
+
+                                    <div class="back-pattern2">
+
+                                        <img
+                                            src="./image/pattern/back_pattern.png"
+                                            alt=""
+                                        >
+
+                                    </div>
+
+
+                                    <div class="back-content">
+
+                                        <h2>
+                                            GET IN TOUCH
+                                        </h2>
+
+                                        <p class="back-name">
+                                            SHUVRO SARKER
+                                        </p>
+
+                                        <p class="back-role">
+                                            Dhaka, Bangladesh
+                                        </p>
+
+                                        <div class="back-divider"></div>
+
+
+                                        <!-- CONTACT INFORMATION -->
+
+                                        <div class="contact-info">
+
+
+                                            <!-- PHONE -->
+
+                                            <a
+                                                href="tel:+8801797636498"
+                                                class="contact-item"
+                                            >
+
+                                                <img
+                                                    src="./image/phone.png"
+                                                    alt="Phone"
+                                                    class="contact-icon-img"
+                                                >
+
+                                                <div class="contact-copy">
+
+                                                    <strong>
+                                                        +880-1797-636498
+                                                    </strong>
+
+                                                    <small>
+                                                        PHONE
+                                                    </small>
+
+                                                </div>
+
+                                            </a>
+
+
+                                            <!-- LINKEDIN -->
+
+                                            <a
+                                                href="https://www.linkedin.com/in/shuvrosarker"
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                class="contact-item"
+                                            >
+
+                                                <img
+                                                    src="./image/linkedin.png"
+                                                    alt="LinkedIn"
+                                                    class="contact-icon-img"
+                                                >
+
+                                                <div class="contact-copy">
+
+                                                    <strong>
+                                                        /in/shuvrosarker
+                                                    </strong>
+
+                                                    <small>
+                                                        LINKEDIN
+                                                    </small>
+
+                                                </div>
+
+                                            </a>
+
+
+                                            <!-- EMAIL -->
+
+                                            <a
+                                                href="mailto:shuvrosarker.247@gmail.com"
+                                                class="contact-item"
+                                            >
+
+                                                <img
+                                                    src="./image/email.png"
+                                                    alt="Email"
+                                                    class="contact-icon-img"
+                                                >
+
+                                                <div class="contact-copy">
+
+                                                    <strong>
+                                                        shuvrosarker.247@gmail.com
+                                                    </strong>
+
+                                                    <small>
+                                                        EMAIL
+                                                    </small>
+
+                                                </div>
+
+                                            </a>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+
+            <!-- ==================== FOOTER ==================== -->
+
+            <footer class="footer">
+
+                <span>
+                    SHUVRO SARKER
+                </span>
+
+                <span>
+                    ENGINEER · RESEARCHER · 2026
+                </span>
+
+            </footer>
+
         </div>
 
-    </section>`;
-}
-
-function renderProfile(s){
-    return `<section class="section" id="profile">
-        ${header(s)}
-        <div class="about-grid">
-            <div class="about-small">${esc(s.content)}</div>
-        </div>
-
-
-<div class="about-profile">
-
-    <div class="profile-block">
-        <div class="profile-block-label">
-            BACKGROUND
-        </div>
-
-        <div class="profile-block-content">
-            <p class="profile-lead">
-                Blockchain Developer & Security Researcher
-            </p>
-
-            <p>
-                B.Sc. in Computer Science and Engineering <br>
-                United International University, Dhaka, Bangladesh
-            </p>
-        </div>
     </div>
 
 
-    <div class="profile-block">
+    <!-- ==================== JAVASCRIPT ==================== -->
 
-        <div class="profile-block-label">
-            RESEARCH
-        </div>
-
-        <div class="profile-block-content">
-
-            <p>
-                Published research in <strong>IEEE BuildSec</strong> and <strong>TENSYMP</strong><br>
-                Focusing on applied cryptography, secure distributed computation and blockchain security.
-            </p>
-
-        </div>
-
-    </div>
-
-
-    <div class="profile-block">
-
-        <div class="profile-block-label">
-            ENGINEERING
-        </div>
-
-        <div class="profile-block-content">
-
-            <p>
-                <strong>Smart-contract engineering</strong> · <strong>EVM architecture</strong> <br>
-                Zero-knowledge systems · Secure protocol design
-            </p>
-
-        </div>
-
-    </div>
-
-
-    <div class="profile-block">
-
-        <div class="profile-block-label">
-            APPLICATION
-        </div>
-
-        <div class="profile-block-content">
-
-            <p>
-                <strong>SmartAgroChain</strong> · <strong>DeepShield</strong> <br>
-Translating cryptographic research into resilient, tamper-resistant Web3 infrastructure.
-            </p>
-
-        </div>
-
-    </div>
-
-</div>
-
-
-
-    </section>`;
-}
-
-function renderEngineering(s){
-    return `<section class="section" id="${esc(s.id)}">
-        ${header(s)}
-        <div class="skills">
-            ${s.items.map(x=>`
-                <article class="skill">
-                    <div class="skill-number">${esc(x.number)}</div>
-                    <h3>${esc(x.title)}</h3>
-                    <p>${esc(x.description)}</p>
-                    <div class="tags">
-                        ${x.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}
-                    </div>
-                </article>
-            `).join("")}
-        </div>
-    </section>`;
-}
-
-function renderResearch(s){
-    return `<section class="section" id="${esc(s.id)}">
-        ${header(s)}
-        ${s.items.map(x=>`
-            <article class="research-item">
-                <div class="research-year">${esc(x.year)}</div>
-                <div>
-                    <h3>${esc(x.title)}</h3>
-                    <p>${esc(x.description)}</p>
-                    <span class="research-state">${esc(x.state)}</span>
-                </div>
-            </article>
-        `).join("")}
-    </section>`;
-}
-
-function renderProjects(s){
-    return `<section class="section" id="${esc(s.id)}">
-        ${header(s)}
-        ${s.items.map(x=>`
-            <article class="project">
-                <div class="project-top">
-                    <span class="project-type">${esc(x.type)}</span>
-                    <span>${esc(x.year)}</span>
-                </div>
-
-                <h3>${esc(x.title)}</h3>
-                <p class="project-description">${esc(x.description)}</p>
-
-                ${x.visual?`
-                    <div class="project-visual">
-                        <div class="core"></div>
-                        <span class="visual-label top">CONTRACT / ANALYSIS</span>
-                        <span class="visual-label bottom">SECURITY MODEL</span>
-                    </div>
-                `:""}
-
-                <div class="project-footer">
-                    <div class="project-stack">${esc(x.stack)}</div>
-                    <div class="project-links">
-                        ${x.links.map(l=>link(l.url,l.label)).join("")}
-                    </div>
-                </div>
-            </article>
-        `).join("")}
-    </section>`;
-}
-
-function renderExperience(s){
-    return `<section class="section" id="${esc(s.id)}">
-        ${header(s)}
-        ${s.items.map(x=>`
-            <article class="experience">
-                <div class="experience-date">${esc(x.date).replace(/\n/g,"<br>")}</div>
-                <div>
-                    <h3>${esc(x.title)}</h3>
-                    <div class="company">${esc(x.company)}</div>
-                    <p>${esc(x.description)}</p>
-                </div>
-            </article>
-        `).join("")}
-    </section>`;
-}
-
-function renderEducation(s){
-    return `<section class="section" id="${esc(s.id)}">
-        ${header(s)}
-        ${s.items.map(x=>`
-            <article class="education">
-                <h3>${esc(x.title)}</h3>
-                <div class="education-school">${esc(x.school)}</div>
-                <p>${esc(x.description)}</p>
-            </article>
-        `).join("")}
-    </section>`;
-}
-
-function renderPublications(s){
-    return `<section class="section" id="${esc(s.id)}">
-        ${header(s)}
-        ${s.items.map(x=>`
-            <article class="paper">
-                <div class="paper-number">${esc(x.number)}</div>
-                <h3>${esc(x.title)}</h3>
-                <div class="paper-meta">${esc(x.meta)}</div>
-                ${link(x.url,x.label)}
-            </article>
-        `).join("")}
-    </section>`;
-}
-
-function renderContact(s,d){
-    return `<section class="section" id="${esc(s.id)}">
-        ${header(s)}
-        <div class="contact">
-            <h2>${esc(s.heading)}</h2>
-            <p>${esc(s.description)}</p>
-            <div class="contact-links">
-                ${link("mailto:"+d.links.email,"EMAIL","button primary")}
-                ${link(d.links.github,"GITHUB ↗","button")}
-                ${link(d.links.linkedin,"LINKEDIN ↗","button")}
-            </div>
-        </div>
-    </section>`;
-}
-
-const renderers={
-    profile:renderProfile,
-    engineering:renderEngineering,
-    research:renderResearch,
-    projects:renderProjects,
-    experience:renderExperience,
-    education:renderEducation,
-    publications:renderPublications,
-    contact:renderContact
-};
-
-function renderSections(d){
-    return d.sections.map(s=>
-        renderers[s.type]?renderers[s.type](s,d):""
-    ).join("");
-}
-
-function activateIndex(){
-    const sections=document.querySelectorAll("section[id]");
-    const links=document.querySelectorAll(".index a");
-
-    const observer=new IntersectionObserver(entries=>{
-        entries.forEach(e=>{
-            if(!e.isIntersecting)return;
-
-            links.forEach(a=>
-                a.classList.toggle(
-                    "active",
-                    a.getAttribute("href")==="#"+e.target.id
-                )
-            );
-        });
-    },{threshold:.35});
-
-    sections.forEach(s=>observer.observe(s));
-}
-
-function projectInteraction(){
-    document.querySelectorAll(".project-visual").forEach(v=>{
-        const core=v.querySelector(".core");
-
-        v.addEventListener("mousemove",e=>{
-            const r=v.getBoundingClientRect();
-            const x=(e.clientX-r.left)/r.width;
-            const y=(e.clientY-r.top)/r.height;
-
-            core.style.transform=
-                `translate(-50%,-50%) rotate(45deg)
-                rotateX(${(y-.5)*8}deg)
-                rotateY(${(x-.5)*8}deg) scale(1.05)`;
-        });
-
-        v.addEventListener("mouseleave",()=>{
-            core.style.transform=
-                "translate(-50%,-50%) rotate(45deg)";
-        });
-    });
-}
-
-function mobileNavigation(){
-    const menu=document.querySelector(".mobile-menu-toggle");
-    const sidebar=document.querySelector(".sidebar");
-
-    if(!menu)return;
-
-    menu.addEventListener("click",()=>{
-        const open=sidebar.classList.toggle("menu-open");
-        menu.setAttribute("aria-expanded",open);
-    });
-
-    document.querySelectorAll(".index a").forEach(a=>{
-        a.addEventListener("click",()=>{
-            if(innerWidth<=700){
-                sidebar.classList.remove("menu-open");
-                menu.setAttribute("aria-expanded","false");
-            }
-        });
-    });
-}
-
-async function init(){
-    try{
-        const d=await loadData();
-
-        document.title=d.site.title;
-        renderSidebar(d);
-
-        document.querySelector("#portfolio-content").innerHTML=
-            renderAbout(d)+
-            renderSections(d)+
-            `<footer class="footer">
-                <span>${esc(d.footer.left)}</span>
-                <span>${esc(d.footer.right)}</span>
-            </footer>`;
-
-        activateIndex();
-        projectInteraction();
-        mobileNavigation();
-
-    }catch(e){
-        document.body.innerHTML=
-            `<div class="json-error">
-                Could not load portfolio data.<br><br>
-                ${esc(e.message)}<br><br>
-                Run this site through a local web server.
-            </div>`;
-    }
-}
-
-init();
-</script>
+    <script src="script.js"></script>
 
 </body>
+
 </html>
