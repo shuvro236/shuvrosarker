@@ -16,8 +16,8 @@
 
     --accent: #b84232;
 
-    --sans: "DM Sans", sans-serif;
-    --mono: "IBM Plex Mono", monospace;
+    --sans: "Times New Roman", Times, serif;
+    --mono: "Courier New", Courier, monospace;
 
     --sidebar: 250px;
 
@@ -42,12 +42,9 @@ html {
     scroll-padding-top: 40px;
 }
 
-bbody {
+body {
     background-color: #f7f7f4;
-    background-image:
-        radial-gradient(circle at 20% 30%, rgba(0,0,0,.025) 0 1px, transparent 1.5px),
-        radial-gradient(circle at 70% 60%, rgba(0,0,0,.018) 0 1px, transparent 1.5px),
-        radial-gradient(circle at 40% 80%, rgba(255,255,255,.35) 0 1px, transparent 1.5px);
+    
     background-size: 5px 5px, 7px 7px, 9px 9px;
     background-position: 0 0, 2px 3px, 4px 1px;
 
@@ -213,7 +210,7 @@ button {
 
     border-bottom: 1px solid var(--line);
 
-    font-family: var(--mono);
+    font-family: var(--text);
     font-size: 10px;
 
     color: var(--muted);
